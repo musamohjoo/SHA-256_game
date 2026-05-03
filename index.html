@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HashRise Crash</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="game">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">SHA-256 provably fair</p>
+            <h1>HashRise Crash</h1>
+          </div>
+          <div class="balance">
+            <span>Balance</span>
+            <strong id="balance">$1,000.00</strong>
+          </div>
+        </header>
+
+        <section class="stage" aria-label="Crash game display">
+          <canvas id="chart" width="960" height="520"></canvas>
+          <div class="multiplier">
+            <span id="status">Place your bet</span>
+            <strong id="multiplier">1.00x</strong>
+          </div>
+          <div class="round-strip" id="history" aria-label="Previous crash multipliers"></div>
+        </section>
+
+        <section class="controls" aria-label="Game controls">
+          <label class="field">
+            <span>Bet Amount</span>
+            <input id="betAmount" inputmode="decimal" type="number" min="1" max="1000" step="1" value="25">
+          </label>
+          <label class="field">
+            <span>Auto Cash Out</span>
+            <input id="autoCashout" inputmode="decimal" type="number" min="1.01" step="0.01" value="2.00">
+          </label>
+          <button id="primaryAction" class="primary">Bet $25</button>
+          <button id="resetBank" class="secondary" title="Reset demo balance">Reset</button>
+        </section>
+      </section>
+
+      <aside class="panel">
+        <section class="stats">
+          <div>
+            <span>Round</span>
+            <strong id="roundNumber">0</strong>
+          </div>
+          <div>
+            <span>Last Result</span>
+            <strong id="lastResult">--</strong>
+          </div>
+          <div>
+            <span>Potential Win</span>
+            <strong id="potentialWin">$0.00</strong>
+          </div>
+        </section>
+
+        <section class="proof">
+          <div class="panel-heading">
+            <h2>Fairness Check</h2>
+            <button id="newSeed" class="text-button">New seed</button>
+          </div>
+          <label class="field">
+            <span>Client Seed</span>
+            <input id="clientSeed" type="text" value="mac-phone-demo">
+          </label>
+          <dl>
+            <dt>Server Seed Hash</dt>
+            <dd id="serverHash">--</dd>
+            <dt>Nonce</dt>
+            <dd id="nonce">0</dd>
+            <dt>Round SHA-256</dt>
+            <dd id="roundHash">--</dd>
+          </dl>
+          <p class="note">
+            Demo game only. No real money, accounts, deposits, or withdrawals.
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,390 @@
+:root {
+  color-scheme: dark;
+  --bg: #101418;
+  --panel: #171d23;
+  --panel-2: #1f2730;
+  --line: #33404b;
+  --text: #f5f7f8;
+  --muted: #94a3ad;
+  --good: #49d68c;
+  --bad: #ff5f68;
+  --gold: #f5c35b;
+  --cyan: #4bc5e8;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(75, 197, 232, 0.16), transparent 34%),
+    linear-gradient(135deg, #101418 0%, #151a1f 52%, #241919 100%);
+  color: var(--text);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.shell {
+  width: min(1180px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.game,
+.panel {
+  background: rgba(23, 29, 35, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.game {
+  border-radius: 8px;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(360px, 1fr) auto;
+}
+
+.topbar,
+.controls,
+.panel {
+  padding: 18px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow,
+.field span,
+.balance span,
+.stats span,
+dt,
+.note {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(1.55rem, 3vw, 2.55rem);
+  line-height: 1;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 1rem;
+}
+
+.balance {
+  min-width: 150px;
+  padding: 10px 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: right;
+}
+
+.balance strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.stage {
+  position: relative;
+  min-height: 420px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%),
+    #111820;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+}
+
+.multiplier {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  pointer-events: none;
+  text-align: center;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+}
+
+.multiplier span {
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.multiplier strong {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(4.2rem, 12vw, 8.8rem);
+  line-height: 0.9;
+}
+
+.round-strip {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  min-height: 34px;
+  display: flex;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.chip {
+  flex: 0 0 auto;
+  min-width: 66px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  text-align: center;
+  font-weight: 800;
+}
+
+.chip.good {
+  color: var(--good);
+}
+
+.chip.hot {
+  color: var(--gold);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr minmax(140px, 180px) 86px;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  background: rgba(16, 20, 24, 0.7);
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+input {
+  width: 100%;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #0f151b;
+  color: var(--text);
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(75, 197, 232, 0.18);
+}
+
+button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.primary {
+  align-self: end;
+  background: linear-gradient(135deg, #23b86b, #44d189);
+  color: #06140d;
+}
+
+.primary.cashout {
+  background: linear-gradient(135deg, #f5c35b, #f08b44);
+  color: #201104;
+}
+
+.secondary {
+  align-self: end;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+}
+
+.panel {
+  border-radius: 8px;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.stats div {
+  padding: 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.stats strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.25rem;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.text-button {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--cyan);
+  font-size: 0.86rem;
+}
+
+dl {
+  margin: 16px 0 0;
+}
+
+dt {
+  margin-top: 14px;
+}
+
+dd {
+  margin: 5px 0 0;
+  padding: 10px;
+  background: #0f151b;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #d9e2e7;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin: 16px 0 0;
+  line-height: 1.5;
+}
+
+.crashed .multiplier strong {
+  color: var(--bad);
+}
+
+.won .multiplier strong {
+  color: var(--good);
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .game {
+    grid-template-rows: auto minmax(330px, 52vh) auto;
+  }
+
+  .topbar {
+    align-items: stretch;
+  }
+
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .primary,
+  .secondary {
+    align-self: stretch;
+  }
+
+  canvas {
+    min-height: 330px;
+  }
+}
+
+@media (max-width: 540px) {
+  .shell {
+    padding: 0;
+  }
+
+  .game,
+  .panel {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .topbar {
+    display: grid;
+  }
+
+  .balance {
+    width: 100%;
+    text-align: left;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .multiplier strong {
+    font-size: 4rem;
+  }
+
+  .round-strip {
+    left: 10px;
+    right: 10px;
+  }
+}
